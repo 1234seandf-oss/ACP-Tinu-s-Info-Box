@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Tinu's Info Box</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            max-width: 600px;
+            margin: auto;
+            background: #f9f9f9;
+        }
+
+        h1 {
+            color: #444;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px 6px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        #display {
+            background: white;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-top: 25px;
+            min-height: 140px;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #d35400;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Tinu's Information</h1>
+
+    <button onclick="showAboutMe()">About Me</button>
+    <button onclick="showFavoriteColors()">Favorite Colors</button>
+    <button onclick="showEverything()">Show Everything</button>
+
+    <div id="display">Click a button to see my information...</div>
+
+    <script>
+        // ───────────────────────────────────────────────
+        // 1. Object – stores information about Tinu
+        // ───────────────────────────────────────────────
+        let tinu = {
+            name: "Tinu",
+            age: 9,
+            school: "Sunshine Primary",
+            grade: 4,
+            favoriteAnimal: "Cat",
+            favoriteGame: "Minecraft",
+            bestFriend: "Aadya",
+            city: "Bangalore"
+        };
+
+        // ───────────────────────────────────────────────
+        // 2. Array – list of favorite colors
+        // ───────────────────────────────────────────────
+        let favoriteColors = [
+            "Purple",
+            "Sky Blue",
+            "Mint Green",
+            "Lavender",
+            "Peach"
+        ];
+
+        // ───────────────────────────────────────────────
+        // Function to show basic information (using object properties)
+        // ───────────────────────────────────────────────
+        function showAboutMe() {
+            let text = "<strong>About Me:</strong><br><br>";
+
+            text += "My name is <span class='highlight'>" + tinu.name + "</span>.<br>";
+            text += "I am " + tinu.age + " years old.<br>";
+            text += "I study in " + tinu.school + ", grade " + tinu.grade + ".<br>";
+            text += "My favorite animal is " + tinu.favoriteAnimal + ".<br>";
+            text += "I love playing " + tinu.favoriteGame + ".<br>";
+            text += "My best friend is " + tinu.bestFriend + ".<br>";
+            text += "I live in " + tinu.city + ".";
+
+            document.getElementById("display").innerHTML = text;
+        }
+
+        // ───────────────────────────────────────────────
+        // Function to show favorite colors (using array + loop)
+        // ───────────────────────────────────────────────
+        function showFavoriteColors() {
+            let text = "<strong>My Favorite Colors:</strong><br><br>";
+
+            // Using for loop to go through the array
+            for (let i = 0; i < favoriteColors.length; i++) {
+                text += (i + 1) + ". " + favoriteColors[i] + "<br>";
+            }
+
+            document.getElementById("display").innerHTML = text;
+        }
+
+        // ───────────────────────────────────────────────
+        // Show both object and array together
+        // ───────────────────────────────────────────────
+        function showEverything() {
+            let text = "<strong>All About Tinu:</strong><br><br>";
+
+            // Object info
+            text += "Name: <strong>" + tinu.name + "</strong><br>";
+            text += "Age: " + tinu.age + "<br>";
+            text += "School: " + tinu.school + "<br>";
+            text += "Favorite game: " + tinu.favoriteGame + "<br>";
+            text += "Best friend: " + tinu.bestFriend + "<br><br>";
+
+            // Array info
+            text += "<strong>Favorite Colors:</strong><br>";
+            for (let i = 0; i < favoriteColors.length; i++) {
+                text += "→ " + favoriteColors[i] + "<br>";
+            }
+
+            document.getElementById("display").innerHTML = text;
+        }
+    </script>
+
+</body>
+
+</html>
